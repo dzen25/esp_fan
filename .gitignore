@@ -1,0 +1,6 @@
+firmware/esp_fan/secrets.h
+firmware/esp_fan/build/
+.DS_Store
+__pycache__/
+*.pyc
+.DS_Store

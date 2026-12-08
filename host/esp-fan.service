@@ -1,0 +1,16 @@
+[Unit]
+Description=ESP32 fan control by disk temperature
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+# Под root: smartctl нужен прямой доступ к дискам
+ExecStart=/usr/bin/python3 /opt/esp-fan/esp_fan_control.py --config /etc/esp-fan.conf
+Restart=always
+RestartSec=10
+# /var/lib/esp-fan для истории автосбросов аварии
+StateDirectory=esp-fan
+
+[Install]
+WantedBy=multi-user.target
